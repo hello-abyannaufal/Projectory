@@ -2,7 +2,6 @@
 export default defineEventHandler(async (event) => {
   const file = await findEnvFile(getIdParam(event))
   const deployment = await findDeployment(file.deploymentId)
-  assertNotProduction(deployment)
   const { content, apply, skip, replace } = await readInput(event, envImportInput)
   const incoming = parseDotenv(content).filter(entry => ENV_KEY_PATTERN.test(entry.key))
 

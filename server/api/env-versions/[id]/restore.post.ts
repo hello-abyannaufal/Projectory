@@ -3,7 +3,6 @@ export default defineEventHandler(async (event) => {
   const id = getIdParam(event)
   const version = await findEnvVersion(id)
   const deployment = await findDeployment(version.deploymentId)
-  assertNotProduction(deployment)
   const file = { id: version.envFileId, deploymentId: version.deploymentId }
   await withEnvHistory(event, file, 'restore', () =>
     applyEnvVars(file, decryptEnvVersion(version.content), { skip: [], replace: true }))

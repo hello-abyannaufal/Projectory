@@ -23,7 +23,7 @@ Aplikasi self-hosted untuk menyimpan data project aplikasi (Web, Mobile, Backend
 | User | Multi-user, role global: `master`, `super_user`, `maintainer`, `viewer` (lihat 4.3) |
 | Hierarki | Group → Project → App → Deployment (App × Environment) |
 | Akun | Disimpan per Deployment |
-| Kredensial production | Tidak disimpan. Environment production menyembunyikan Accounts dan `.env` |
+| Kredensial production | Akun testing tidak disimpan (Accounts disembunyikan). `.env` boleh disimpan |
 | Berbagi data | Lewat export/import file `.zip` atau copy text |
 | Bahasa UI | English & Bahasa Indonesia, bisa diganti user |
 | Warna | Didefinisikan sebagai token/constant di satu tempat agar colorway bisa dikustom |
@@ -221,7 +221,7 @@ Aturan permission ada di satu tempat (`shared/utils/permissions.ts`) dan dipakai
 - **Validasi URL**: semua field URL hanya menerima `http`/`https`.
 - **Rich text**: dirender dari JSON TipTap, tidak pernah `v-html` dari HTML mentah.
 - **Notes**: tampilkan warning agar user tidak menyimpan password di notes (notes tidak dienkripsi).
-- **Environment production**: section Accounts dan `.env` disembunyikan.
+- **Environment production**: section Accounts disembunyikan; `.env` tetap tampil.
 - **Audit log**: reveal secret akun/`.env`, export/import, hapus/restore project, kode akses group, login, dan pengelolaan user dicatat.
 - **Auto-logout**: setelah `IDLE_TIMEOUT_MS` (1 jam) tanpa input keyboard/mouse/touch, dihitung lintas tab.
 - **Registrasi**: hanya lewat halaman setup saat pertama kali jalan. Setelah itu akun hanya bisa dibuat Master atau Super User.
