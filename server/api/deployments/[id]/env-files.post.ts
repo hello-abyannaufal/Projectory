@@ -4,7 +4,6 @@ import { eq, max } from 'drizzle-orm'
 export default defineEventHandler(async (event) => {
   const deploymentId = getIdParam(event)
   const deployment = await findDeployment(deploymentId)
-  assertNotProduction(deployment)
   const { path } = await readInput(event, envFileInput)
   const db = useDb()
   const [last] = await db.select({ value: max(tables.envFiles.sortOrder) }).from(tables.envFiles).where(eq(tables.envFiles.deploymentId, deploymentId))

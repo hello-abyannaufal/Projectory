@@ -35,10 +35,10 @@ export async function findDeployment(id: string) {
   return deployment
 }
 
-// Production deployments never store credentials or .env values.
+// Production deployments never store test-account credentials (.env values are allowed).
 export function assertNotProduction(deployment: { environment: { isProduction: boolean } }) {
   if (deployment.environment.isProduction) {
-    throw createError({ statusCode: 400, statusMessage: 'Production environments do not store credentials' })
+    throw createError({ statusCode: 400, statusMessage: 'Production environments do not store test accounts' })
   }
 }
 
