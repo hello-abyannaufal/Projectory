@@ -35,6 +35,8 @@ export default defineNuxtConfig({
     masterKey: '',
     // NUXT_UPLOAD_DIR
     uploadDir: './data/uploads',
+    // NUXT_TRUSTED_ORIGINS: extra origins allowed to sign in, comma-separated
+    trustedOrigins: '',
     public: {
       // From package.json; shown at the bottom right of every page
       appVersion: pkg.version

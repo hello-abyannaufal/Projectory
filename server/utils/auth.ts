@@ -157,7 +157,9 @@ function forwardedIp(headers: Headers | undefined) {
 
 function createAuth() {
   const db = useDb()
+  const { trustedOrigins } = useRuntimeConfig()
   return betterAuth({
+    trustedOrigins: trustedOrigins.split(',').map(origin => origin.trim()).filter(Boolean),
     database: drizzleAdapter(db, {
       provider: 'pg',
       schema: {
