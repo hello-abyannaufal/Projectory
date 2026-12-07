@@ -143,7 +143,7 @@
     "edit": "Edit environment",
     "nameHint": "e.g. SIT, UAT, Staging",
     "isProduction": "Production",
-    "isProductionHint": "Accounts and .env are not stored for production.",
+    "isProductionHint": "Test accounts are not stored for production.",
     "production": "Production",
     "deleteTitle": "Delete {name}?",
     "deleteDescription": "Deployments in this environment, with their accounts and .env values, will be deleted."
@@ -178,8 +178,8 @@
     "copyWithSecrets": "With secrets (plaintext)",
     "openApp": "Open app",
     "addUrl": "Add URL",
-    "productionTitle": "Production doesn't store credentials",
-    "productionDescription": "Accounts and .env values are only kept for non-production environments."
+    "productionTitle": "Production doesn't store test accounts",
+    "productionDescription": "Test accounts are only kept for non-production environments. .env values are stored."
   },
   "notes": {
     "warning": "Notes are not encrypted. Keep passwords in Accounts.",

@@ -143,7 +143,7 @@
     "edit": "Ubah environment",
     "nameHint": "misal SIT, UAT, Staging",
     "isProduction": "Production",
-    "isProductionHint": "Akun dan .env tidak disimpan untuk production.",
+    "isProductionHint": "Akun testing tidak disimpan untuk production.",
     "production": "Production",
     "deleteTitle": "Hapus {name}?",
     "deleteDescription": "Deployment di environment ini beserta akun dan isi .env-nya akan dihapus."
@@ -178,8 +178,8 @@
     "copyWithSecrets": "Dengan rahasia (teks biasa)",
     "openApp": "Buka app",
     "addUrl": "Tambah URL",
-    "productionTitle": "Production tidak menyimpan kredensial",
-    "productionDescription": "Akun dan isi .env hanya disimpan untuk environment selain production."
+    "productionTitle": "Production tidak menyimpan akun testing",
+    "productionDescription": "Akun testing hanya disimpan untuk environment selain production. Isi .env tetap disimpan."
   },
   "notes": {
     "warning": "Catatan tidak dienkripsi. Simpan kata sandi di Akun.",

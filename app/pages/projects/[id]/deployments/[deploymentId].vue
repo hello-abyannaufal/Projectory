@@ -392,7 +392,6 @@ const copyItems = computed(() => [[
               </section>
 
               <div
-                v-if="!isProduction"
                 class="flex flex-col gap-3"
               >
                 <div

@@ -4,7 +4,6 @@ import { eq } from 'drizzle-orm'
 export default defineEventHandler(async (event) => {
   const file = await findEnvFile(getIdParam(event))
   const deployment = await findDeployment(file.deploymentId)
-  assertNotProduction(deployment)
   const { path } = await readInput(event, envFileInput)
   try {
     await useDb().update(tables.envFiles).set({ path }).where(eq(tables.envFiles.id, file.id))

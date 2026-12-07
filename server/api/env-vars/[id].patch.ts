@@ -8,7 +8,6 @@ export default defineEventHandler(async (event) => {
     notFound()
   }
   const deployment = await findDeployment(existing.deploymentId)
-  assertNotProduction(deployment)
   const { key, value } = await readInput(event, envVarInput.partial())
   try {
     await withEnvHistory(event, { id: existing.envFileId, deploymentId: existing.deploymentId }, 'edit', () => db.update(tables.envVars)
